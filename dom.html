@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        console.log("Dom") 
+        console.log("Start");
+
+            setTimeout(() => {
+            console.log("Executed after 2 seconds");
+            }, 2000);
+
+            console.log("End");
+
+            let count = 0
+
+            const intervalId = setInterval(() => {
+            count++;
+            console.log("Interval count:", count)
+
+            if (count === 5) {
+            clearInterval(intervalId)
+            console.log("Interval cleared")
+            }
+            }, 1000)
+
+
+            const timeoutId = setTimeout(() => {
+            console.log("This will not run")
+            }, 3000)
+
+            clearTimeout(timeoutId)
+
+            function countdown(seconds) {
+            let remaining = seconds;
+
+            const timerId = setInterval(() => {
+            console.log(remaining);
+            remaining--;
+
+            if (remaining < 0) {
+            clearInterval(timerId);
+            console.log("Time's up!");
+            }
+            }, 1000);
+            }
+
+            countdown(5); 
+
+
+            // let seconds = 0;
+            // let stopwatchId;
+
+            // function startStopwatch() {
+            // stopwatchId = setInterval(() => {
+            // seconds++;
+            // console.log("Elapsed:", seconds, "seconds");
+            // }, 1000);
+            // }
+
+            // function stopStopwatch() {
+            // clearInterval(stopwatchId);
+            // console.log("Stopped at:", seconds, "seconds");
+            // }
+
+            // startStopwatch();
+
+            // console.log("A");
+
+            // setTimeout(() => {
+            // console.log("B (after delay)");
+            // }, 1000);
+
+            console.log("C");
+
+            setTimeout(()=>{
+                console.log("Hello")
+            },2000)
+            console.log("Gm")
+
+            setInterval(()=>{
+                console.log("Mng")
+            },1000)
+            console.log("jj")
+    </script>
+</body>
+</html>
